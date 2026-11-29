@@ -1,5 +1,7 @@
-from blog.forms import CommentForm, PostModelForm
-from blog.models import Comment, Post
+from datetime import datetime
+
+from blog.forms import CommentForm, PostModelForm, VisitModelForm
+from blog.models import Comment, Post, Visit
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse_lazy
@@ -41,3 +43,33 @@ def blog_detail(request, pk):
     context = {"post": post, "comments": comments, "form": form}
 
     return render(request, "blog/detail.html", context)
+
+class CreateVisit(CreateView):
+    model = Visit
+    form_class = VisitModelForm
+    template_name = "blog/visit.html"
+    success_url = reverse_lazy("blog_visit")
+
+    def form_valid(self, form):
+        obj = form.save(commit=False)
+        obj.save()
+        print(obj)
+        return super().form_valid(form)
+
+
+# def blog_visit(request):
+#     entries = Visit.objects.all().order_by("-visit_date")
+
+#     transactions = []
+#     for entry in entries:
+#         item = {
+#             "visitor": entry.visitor,
+#             "time_start": entry.time_start,
+#             "time_end": entry.time_end,
+#             "visit_date": str(entry.visit_date)
+#         }
+#         transactions.append(item)
+
+#     context = {"entries": transactions}
+
+#     return render(request, "blog/visit.html", context)
