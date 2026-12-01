@@ -4,15 +4,29 @@
 {% endblock page_header %}
 
 {% block page_content %}
-    <form method="POST" enctype="multipart/form-data">
+    <form method="get" onchange='this.submit();'>
+        {{ visit_form.as_p }}
+        <noscript><button type="submit" name="submit_date">Filter</button></noscript>
+    </form>
 
-        <!-- Security token -->
+    <form method="post">
         {% csrf_token %}
+        {{ detail_form.as_p }}
 
-        <!-- Using the formset -->
-        {{ form.as_p }}
-
-        <input type="submit" value="Submit" class="btn btn-primary">
+        <input type="submit" name="submit_visit" value="Submit" class="btn btn-primary">
         <a href="{% url 'blog_index' %}" class="btn btn-secondary">Cancel</a>
     </form>
+
+    <br/>
+    <br/>
+
+    {% for entry in entries %}
+        <table>
+            <tr>
+                <td><b>{{ entry.visitor }}</b></td>
+            </tr>
+        </table>
+    {% empty %}
+        <p>No visitors currently scheduled.</p>
+    {% endfor %}
 {% endblock %}

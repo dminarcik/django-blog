@@ -1,37 +1,38 @@
 from django import forms
+from django.utils import timezone
 from .models import Post, Visit
 
 
 VISIT_CHOICES = [
     ('', 'Select a time...'),
-    ("8am", "8:00 AM"),
-    ("83am", "8:30 AM"),
-    ("9am", "9:00 AM"),
-    ("93am", "9:30 AM"),
-    ("10am", "10:00 AM"),
-    ("103am", "10:30 AM"),
-    ("11am", "11:00 AM"),
-    ("113am", "11:30 AM"),
-    ("12pm", "12:00 PM"),
-    ("123pm", "12:30 PM"),
-    ("1pm", "1:00 PM"),
-    ("13pm", "1:30 PM"),
-    ("2pm", "2:00 PM"),
-    ("23pm", "2:30 PM"),
-    ("3pm", "3:00 PM"),
-    ("33pm", "3:30 PM"),
-    ("4pm", "4:00 PM"),
-    ("43pm", "4:30 PM"),
-    ("5pm", "5:00 PM"),
-    ("53pm", "5:30 PM"),
-    ("6pm", "6:00 PM"),
-    ("63pm", "6:30 PM"),
-    ("7pm", "7:00 PM"),
-    ("73pm", "7:30 PM"),
-    ("8pm", "8:00 PM"),
-    ("83pm", "8:30 PM"),
-    ("9pm", "9:00 PM"),
-    ("93pm", "9:30 PM")
+    ("8:00 AM", "8:00 AM"),
+    ("8:30 AM", "8:30 AM"),
+    ("9:00 AM", "9:00 AM"),
+    ("9:30 AM", "9:30 AM"),
+    ("10:00 AM", "10:00 AM"),
+    ("10:30 AM", "10:30 AM"),
+    ("11:00 AM", "11:00 AM"),
+    ("11:30 AM", "11:30 AM"),
+    ("12:00 PM", "12:00 PM"),
+    ("12:30 PM", "12:30 PM"),
+    ("1:00 PM", "1:00 PM"),
+    ("1:30 PM", "1:30 PM"),
+    ("2:00 PM", "2:00 PM"),
+    ("2:30 PM", "2:30 PM"),
+    ("3:00 PM", "3:00 PM"),
+    ("3:30 PM", "3:30 PM"),
+    ("4:00 PM", "4:00 PM"),
+    ("4:30 PM", "4:30 PM"),
+    ("5:00 PM", "5:00 PM"),
+    ("5:30 PM", "5:30 PM"),
+    ("6:00 PM", "6:00 PM"),
+    ("6:30 PM", "6:30 PM"),
+    ("7:00 PM", "7:00 PM"),
+    ("7:30 PM", "7:30 PM"),
+    ("8:00 PM", "8:00 PM"),
+    ("8:30 PM", "8:30 PM"),
+    ("9:00 PM", "9:00 PM"),
+    ("9:30 PM", "9:30 PM")
 ]
 
 class CommentForm(forms.Form):
@@ -66,20 +67,24 @@ class PostModelForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
 
-class VisitModelForm(forms.ModelForm):
-    class Meta:
-        model = Visit
-        fields = ["visitor", "time_start", "time_end", "visit_date"]
-        widgets = {
-            "visitor": forms.TextInput(attrs={'style': 'width: 225px;', 'class': 'form-control'}),
+class VisitModelForm(forms.Form):
+    visit_date = forms.DateField(
+        initial=timezone.localdate,
+        widget=forms.DateInput(attrs={'style': 'width: 225px;', 'type': 'date', 'class': 'form-control'})
+    )
 
-            "time_start": forms.Select(choices=VISIT_CHOICES),
+class VisitDetailModelForm(forms.Form):
+    visitor = forms.CharField(
+        required=False,
+        widget=forms.TextInput(attrs={'style': 'width: 225px;', 'class': 'form-control'}),
+    )
 
-            "time_end": forms.Select(choices=VISIT_CHOICES),
+    # time_start = forms.ChoiceField(
+    #     required=False,
+    #     choices=VISIT_CHOICES
+    # )
 
-            'visit_date': forms.DateInput(
-                attrs={'style': 'width: 225px;', 'type': 'date', 'class': 'form-control'},
-                format='%Y-%m-%d'
-            )
-        }
-
+    # time_end = forms.ChoiceField(
+    #     required=False,
+    #     choices=VISIT_CHOICES
+    # )

@@ -55,7 +55,24 @@
 
         /* Change the background color of the dropdown button when the dropdown content is shown */
         .dropdown:hover .dropbtn {background-color: transparent; color: #BDC8C9;}
-    </style>    
+
+        .container2 {
+            display: grid;
+            grid-template-columns: 3fr 1fr; /* Creates two equal columns */
+            gap: 20px; /* Adds space between columns */
+        }
+    
+        .column {
+            padding: 5px;
+        }
+    
+        /* Optional: Stack columns on small screens */
+        @media (max-width: 600px) {
+            .container2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
