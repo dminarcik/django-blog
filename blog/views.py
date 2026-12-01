@@ -4,6 +4,7 @@ from zoneinfo import ZoneInfo
 from blog.forms import CommentForm, PostModelForm, VisitDetailModelForm, VisitModelForm
 from blog.models import Comment, Post, Visit
 from django.http import HttpResponseRedirect
+from django.db.models import Count
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
@@ -24,6 +25,26 @@ class CreatePost(CreateView):
 def blog_index(request):
     posts = Post.objects.all().order_by("-created_on")
     visits = Visit.objects.all().order_by("-visit_date")
+
+    ## This code is to get the number of comments per post
+    ## Start
+    grouped_comments = (
+        Comment.objects
+        .values('post_id')  # The field to group by
+        .annotate(
+            total_comments=Count('post_id')
+        )
+        .order_by('-post_id')
+    )
+
+    comments = {}
+    for item in grouped_comments:
+        comments[item["post_id"]] = item["total_comments"]
+    
+    for post in posts:
+        if not comments.get(post.id, None):
+            comments[post.id] = 0
+    ## Finish
 
     toronto_tz = ZoneInfo("America/Toronto")
     today = datetime.now(toronto_tz)
@@ -49,13 +70,13 @@ def blog_index(request):
         if visit_day:
             visits_html += "<table>\n"
             for visit in visit_day:
-                visits_html += f"<tr><td style='padding-left:1em;color:#{colors[i]}'>{visit.visitor}</td></tr>\n"
+                visits_html += f"<tr><td style='padding-left:1em;color:#FF7F27'>{visit.visitor}</td></tr>\n"
 
             visits_html += "</table>\n"
         else:
             visits_html += "<div style='padding-left:1em'>No visitors currently scheduled.</div>\n"
 
-    context = {"posts": posts, "visits_html": visits_html, "week_start": today.strftime("%m %d %Y")}
+    context = {"posts": posts, "visits_html": visits_html, "week_start": today.strftime("%m %d %Y"), "comments": comments}
     return render(request, "blog/index.html", context)
 
 

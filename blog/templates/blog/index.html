@@ -3,6 +3,8 @@
 {% block page_header %}
 {% endblock page_header %}
 
+{% load dict_extras %}
+
 {% block page_content %}
     {% block posts %}
         <div class="container2">
@@ -10,7 +12,7 @@
                 {% for post in posts %}
                     <h4><a href="{% url 'blog_detail' post.pk %}">{{ post.title }}</a></h4>
                     <small>
-                        {{ post.created_on.date }}
+                        <b>{{ comments|get_item:post.id }} comments</b>
                     </small>
                     <p>{{ post.body | slice:":400" }}...</p>
                 {% endfor %}
