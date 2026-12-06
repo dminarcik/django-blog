@@ -28,6 +28,7 @@ SECRET_KEY = (
 DEBUG = True
 
 ALLOWED_HOSTS = [
+    "davidminarcik.pythonanywhere.com",
     "tomboudreau.pythonanywhere.com",
     "127.0.0.1"
 ]
