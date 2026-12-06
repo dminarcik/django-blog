@@ -1,5 +1,7 @@
+from django_ckeditor_5.widgets import CKEditor5Widget
 from django import forms
 from django.utils import timezone
+
 from .models import Post, Visit
 
 
@@ -56,11 +58,19 @@ class PostModelForm(forms.ModelForm):
         widgets = {
             "title": forms.TextInput(attrs={'style': 'width: 225px;', 'class': 'form-control'}),
 
-            'body': forms.Textarea(attrs={
-                'placeholder': 'Enter your post here...',
-                'class': 'form-control',
-                'style': 'width: 600px;'}
+            'body': CKEditor5Widget(
+                attrs={
+                    'class': 'django_ckeditor_5',
+                    "placeholder": "Enter your post here...",
+                    'style': 'width: 600px;'
+                }
             )
+
+            # 'body': forms.Textarea(attrs={
+            #     'placeholder': 'Enter your post here...',
+            #     'class': 'form-control',
+            #     'style': 'width: 600px;'}
+            # )
         }
 
     def __init__(self, *args, **kwargs):

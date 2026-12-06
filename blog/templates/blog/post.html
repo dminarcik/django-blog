@@ -10,6 +10,7 @@
         {% csrf_token %}
 
         <!-- Using the formset -->
+        {{ form.media }}
         {{ form.as_p }}
 
         <input type="submit" value="Submit" class="btn btn-primary">

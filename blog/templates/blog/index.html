@@ -14,7 +14,7 @@
                     <small>
                         <b>{{ comments|get_item:post.id }} comments</b>
                     </small>
-                    <p>{{ post.body | slice:":400" }}...</p>
+                    <p>{{ post.body|safe | slice:":400" }}...</p>
                 {% endfor %}
             </div>
             <div class="column">
